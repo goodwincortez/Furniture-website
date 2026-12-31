@@ -33,6 +33,154 @@
          <section id="cards" class="card-section">
             <!--h2 is a level 2 heading, one step below the page's main h1. Using h1 -> h2 -> h3 in order gives the page a clear outline that helps both sighted readers and screen-reader users jump between sections easily. -->
             <h2>Our Featured Services</h2>
+
+            <!-- The grid wrapper that holds all four service cards. class="card-container" turns on CSS Grid so the four cards below arrange into automatic columns (at least 260x each) with a 30px gap, centered inside a 1200px max width. -->
+             <div class="card-container">
+                <!-- Card 1: each card is a self-contained white tile with a photo, a title, a short description, and a "Read More" button. class=:"card" gives it rounded corners, a soft shadow, and the scroll-in animation controlled by JavaScript at the bottom of this file.-->
+                 <div class="card">
+                    <!-- Displays a photo from images/ folder. img is a self-closing tag with no closing </img>. The alt attribute describes the picture in plain words for screen readers and shows up on screen if the image file is missing or fails to load. -->
+                     <img src="images/" alt="Shrubs and Plants">
+
+                     <!-- Groups the text and button inside the card so .card-content can add 20px of inner padding around the words without shrinking the edge-to-edge photo right above it. -->
+                      <div class="card-content">
+                        <!-- h3 is a level-3 heading, one step below the section's h2. It names this specific service card so visitors can scan all four offerings quickly. -->
+                         <h3>Shrubs and Plants</h3>
+                         <!-- A short description describing what this service includes. Keeping a card descriptions to one or two sentences helps all four cards stay roughly the same height in the grid. -->
+                          <p>Carefully selected greenery and flowering plants to bring life and color to your outdoor spaces.</p>
+                          <!-- A placeholder link styled as a blue button by .card-content a. href="#" means "stay on this page for now" because the detail page has not been built. In a real furniture website you would swap "#"" for a real page address like for example "shrubs.html".-->
+                           <a href="#">Read More</a>
+                      </div>
+                 </div>
+
+                 <!-- Card 2 -->
+                 <div class="card">
+                    
+                     <img src="images/" alt="Backyard Coverings">
+
+                      <div class="card-content">
+                        
+                         <h3>Backyard Coverings</h3>
+                        
+                          <p>Pergolas, shade sails, and patio covers that transforms your backyard into a comfortable retreat.</p>
+                          
+                           <a href="#">Read More</a>
+                      </div>
+                 </div>
+
+
+                 <!-- Card 3 -->
+                 <div class="card">
+                    
+                     <img src="images/" alt="Ambience and Lighting">
+
+                      <div class="card-content">
+                        
+                         <h3>Ambience and Lighting</h3>
+                        
+                          <p>Strategic outdoor lighting to create the perfect mood for evening gatherings and relaxation.</p>
+                          
+                           <a href="#">Read More</a>
+                      </div>
+                 </div>
+                 <!-- Card 4 -->
+                 <div class="card">
+                    
+                     <img src="images/" alt="Walking Paths">
+
+                      <div class="card-content">
+                        
+                         <h3>Walking Paths</h3>
+                        
+                          <p>Beautifully laid pathways using natural stone, pavers, and creative landscape design.</p>
+                          
+                           <a href="#">Read More</a>
+                      </div>
+                 </div>
+             </div>
          </section>
+
+
+<!-- A semantic footer element for the bottom portion of the webpage. Footers usually hold copyright notices, contact links, or legal info. Using footer instead of a plain div helps screen readers jump straight to the bottom informtion, and class="footer" applies dark bar CSS. -->
+ <footer class="footer">
+    <!-- Displays the copyright line. &copy; is an HTML entity that renders the copyright symbol, and &amp; renders "&". The empty span with id="year" is a placeholder spot that the Javascript fills with the current year automatically so the copyright never goes out of date. -->
+     <p>&copy; <span id="year"></span> VetBoss Furniture &amp; Landscape. All rights reserved.</p>
+ </footer>
+
+ <script>
+    // Finds every link on the page whose href starts with # (like #cards)
+    // and loops through them one by one using forEach.
+    // This lets us upgrade plain in-page jump links into smooth scrolling
+    // without having to write separate code for each link.
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      // Listens for a mouse click or tap on this link. When clicked, the
+      // browser runs the function below and passes event details in "e".
+      // Without an event listener, the script would run once on load instead
+      // of waiting for the visitor to click.
+      anchor.addEventListener("click", function(e) {
+        // Stops the browser's default instant jump to the # section.
+        // Without e.preventDefault(), the page would snap down abruptly
+        // before our smooth scroll animation even gets a chance to run.
+        e.preventDefault();
+// Reads this link's href value (such as "#cards") and searches the
+        // page for the matching element with that id.
+        // Storing the result in a variable named target lets us check if it
+        // exists before trying to scroll to it.
+        var target = document.querySelector(this.getAttribute("href"));
+        // Checks that a matching section was actually found on the page.
+        // This safety check prevents a JavaScript error if a placeholder link
+        // like href="#" does not point to any real section id.
+        if (target) {
+          // Scrolls the browser window gently down to the target section
+          // instead of snapping there in one frame. Smooth scrolling helps
+          // visitors see where they landed on the page so they do not lose
+          // their place.
+target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+    // Collects every element with class="card" into a list called cards.
+    // We save this list once so the reveal function below can check each
+    // card's position as the visitor scrolls down the page.
+    var cards = document.querySelectorAll(".card");
+    // Defines a reusable function named revealCards that checks whether each
+    // card has scrolled into view. Remember from CSS that cards start hidden
+    // (opacity: 0) and 40px low until this function adds the "show" class.
+    function revealCards() {
+      // Calculates a trigger line 85% of the way down the visible screen
+      // (window.innerHeight is the screen height in pixels). Triggering at
+      // 85% makes cards fade in just after they enter the bottom of the view,
+      // rather than waiting until the user scrolls all the way past them.
+      var triggerBottom = window.innerHeight * 0.85;
+      // Loops through every card in our list one at a time.
+      // For each card, we measure how close it is to the top of the screen
+      // and decide whether it is time to reveal it.
+      cards.forEach(function(card) {
+        // Measures how many pixels the top edge of this card is from the top
+        // of the browser window right now. As you scroll down, cardTop gets
+        // smaller and smaller until it crosses our 85% trigger line.
+        var cardTop = card.getBoundingClientRect().top;
+        // If the card's top edge is above the 85% trigger line, it is visible
+        // on screen. We then add class="show" so CSS smoothly slides it up
+        // and fades its opacity from 0 to 1.
+        if (cardTop < triggerBottom) {
+          // Adds the "show" class to this card (making it class="card show").
+          // That triggers our .card.show CSS rule, which sets opacity to 1
+          // and translateY back to 0 over 0.6 seconds.
+          card.classList.add("show");
+          }
+      });
+    }
+    // Runs revealCards every time the visitor scrolls the page, and also
+    // runs it once right away when the page first loads (so any cards already
+    // on screen appear immediately without waiting for a scroll).
+    window.addEventListener("scroll", revealCards);
+    revealCards();
+    // Finds the empty <span id="year"> in the footer and writes the current
+    // four-digit year into it using JavaScript's built-in Date object.
+    // Because it checks the computer's clock automatically, the copyright
+    // year updates itself every January without editing the HTML.
+    document.getElementById("year").textContent = new Date().getFullYear();
+ </script>
+
 </body>
 </html>
